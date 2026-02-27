@@ -1,0 +1,19 @@
+{
+  "name": "checkers-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cd ui && npx vite",
+    "build": "cd ui && npx vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "tournament": "tsx engine/tournament.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0",
+    "tsx": "^4.7.0"
+  }
+}

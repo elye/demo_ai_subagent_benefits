@@ -1,0 +1,387 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  color: #e94560;
+  margin-bottom: 4px;
+}
+
+.app-header p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.app-content {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Controls Panel */
+.controls-panel {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 240px;
+  border: 1px solid #0f3460;
+}
+
+.controls-panel h2 {
+  font-size: 1rem;
+  margin-bottom: 16px;
+  color: #e94560;
+}
+
+.control-group {
+  margin-bottom: 16px;
+}
+
+.control-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.control-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #0f3460;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.control-group select:focus {
+  outline: none;
+  border-color: #e94560;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-play {
+  background: #4caf50;
+  color: white;
+}
+
+.btn-play:hover {
+  background: #45a049;
+}
+
+.btn-pause {
+  background: #ff9800;
+  color: white;
+}
+
+.btn-pause:hover {
+  background: #e68a00;
+}
+
+.btn-reset {
+  background: #e94560;
+  color: white;
+}
+
+.btn-reset:hover {
+  background: #d63851;
+}
+
+.btn-step {
+  background: #2196F3;
+  color: white;
+}
+
+.btn-step:hover {
+  background: #1976D2;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.game-status {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #1a1a2e;
+  border: 1px solid #0f3460;
+  font-size: 0.85rem;
+}
+
+.game-status .status-label {
+  color: #888;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.game-status .status-value {
+  font-weight: 600;
+}
+
+.game-status .status-value.red { color: #e94560; }
+.game-status .status-value.black { color: #333; text-shadow: 0 0 3px #aaa; }
+
+.piece-count {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.8rem;
+}
+
+/* Board */
+.board-container {
+  position: relative;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 480px;
+  height: 480px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 3px solid #0f3460;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: default;
+}
+
+.cell.light {
+  background: #f0d9b5;
+}
+
+.cell.dark {
+  background: #b58863;
+}
+
+.cell.highlight {
+  background: rgba(76, 175, 80, 0.5);
+  cursor: pointer;
+}
+
+.cell.selected {
+  background: rgba(233, 69, 96, 0.5);
+}
+
+.cell.last-move-from {
+  box-shadow: inset 0 0 0 3px rgba(255, 235, 59, 0.6);
+}
+
+.cell.last-move-to {
+  box-shadow: inset 0 0 0 3px rgba(255, 235, 59, 0.6);
+}
+
+.piece {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  position: relative;
+  cursor: grab;
+  transition: transform 0.1s;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.piece:hover {
+  transform: scale(1.05);
+}
+
+.piece.red {
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, #c0392b);
+  border: 2px solid #a93226;
+}
+
+.piece.black {
+  background: radial-gradient(circle at 35% 35%, #555, #1a1a1a);
+  border: 2px solid #111;
+}
+
+.piece.king::after {
+  content: '♛';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  color: gold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.piece.dragging {
+  opacity: 0.6;
+  cursor: grabbing;
+}
+
+.move-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(76, 175, 80, 0.6);
+  position: absolute;
+}
+
+/* Move History Sidebar */
+.move-history {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 220px;
+  max-width: 260px;
+  max-height: 520px;
+  border: 1px solid #0f3460;
+  display: flex;
+  flex-direction: column;
+}
+
+.move-history h2 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #e94560;
+}
+
+.move-list {
+  flex: 1;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+}
+
+.move-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.move-list::-webkit-scrollbar-track {
+  background: #1a1a2e;
+  border-radius: 3px;
+}
+
+.move-list::-webkit-scrollbar-thumb {
+  background: #0f3460;
+  border-radius: 3px;
+}
+
+.move-entry {
+  display: flex;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.move-entry:nth-child(even) {
+  background: rgba(15, 52, 96, 0.3);
+}
+
+.move-number {
+  color: #555;
+  min-width: 32px;
+}
+
+.move-text {
+  color: #ccc;
+}
+
+.move-text.red { color: #e94560; }
+.move-text.black { color: #aaa; }
+
+/* Game Over Overlay */
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.game-over-message {
+  background: #16213e;
+  padding: 24px 36px;
+  border-radius: 12px;
+  text-align: center;
+  border: 2px solid #e94560;
+}
+
+.game-over-message h2 {
+  font-size: 1.5rem;
+  color: #e94560;
+  margin-bottom: 8px;
+}
+
+.game-over-message p {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.speed-control {
+  margin-top: 12px;
+}
+
+.speed-control label {
+  display: block;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.speed-control input[type="range"] {
+  width: 100%;
+  accent-color: #e94560;
+}
